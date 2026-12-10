@@ -22,3 +22,13 @@ jobs:
         if: always()
         env:
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+
+  # GitHub disables scheduled workflows after 60 days without repo activity; re-enabling this one keeps it alive.
+  keepalive:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/markets.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
